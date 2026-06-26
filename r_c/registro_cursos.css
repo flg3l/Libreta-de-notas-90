@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary: #1e3a8a;
+  --secondary: #2563eb;
+  --gray: #f1f5f9;
+  --text: #0f172a;
+  --border: #e5e7eb;
+  --danger: #b91c1c;
+  --success: #16a34a;
+  --shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text);
+}
+
+/* ===== CONTENEDOR ===== */
+.wrap {
+  width: 95%;
+  max-width: 700px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 35px;
+  border: 1px solid var(--border);
+}
+
+/* ===== CABECERA ===== */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.top h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.logo {
+  height: 65px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+/* ===== FORMULARIO ===== */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ===== FILAS ===== */
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #334155;
+}
+
+/* ===== INPUTS ===== */
+input,
+select {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 2px rgba(37,99,235,0.15);
+}
+
+input[readonly] {
+  background: #f1f5f9;
+  cursor: not-allowed;
+}
+
+/* ===== ACCIONES ===== */
+.actions {
+  margin-top: 25px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* ===== BOTONES ===== */
+.btn {
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: white;
+  cursor: pointer;
+  transition: 0.25s ease;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--secondary);
+  color: var(--secondary);
+}
+
+/* ===== BOTÓN PRINCIPAL ===== */
+.primary {
+  background: var(--secondary);
+  color: white;
+  border-color: var(--secondary);
+}
+
+.primary:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+/* ===== BOTÓN FANTASMA ===== */
+.ghost {
+  background: transparent;
+}
+
+/* ===== BOTÓN LIMPIAR ===== */
+#btnLimpiar {
+  border-color: #fecaca;
+  color: var(--danger);
+}
+
+#btnLimpiar:hover {
+  background: var(--danger);
+  color: white;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 650px) {
+  .wrap {
+    padding: 22px;
+  }
+
+  .top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

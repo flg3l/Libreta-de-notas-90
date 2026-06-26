@@ -1,0 +1,220 @@
+
+/* ---------- ESTILO GENERAL ---------- */
+body {
+  margin: 0;
+  padding: 25px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f3f6fb;
+  color: #1a1a1a;
+}
+
+/* ---------- TARJETA PRINCIPAL ---------- */
+.card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 14px;
+  max-width: 1100px;
+  margin: auto;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+  border: 1px solid #e5e9f2;
+}
+
+.card h1 {
+  margin-top: 0;
+  font-weight: 600;
+  text-align: center;
+  color: #2b3a53;
+}
+
+/* ---------- NOTA / ALERTA ---------- */
+.note {
+  background: #eef3ff;
+  border-left: 5px solid #4c71ff;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ---------- BOTONES ---------- */
+button {
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+  font-weight: 500;
+}
+
+/* Verde */
+.success {
+  background: #3ac26b;
+  color: white;
+}
+.success:hover { background: #33aa5e; }
+
+/* Azul */
+.info {
+  background: #4c71ff;
+  color: white;
+}
+.info:hover { background: #3b5be0; }
+
+/* Rojo */
+.danger {
+  background: #e14b4b;
+  color: white;
+}
+.danger:hover { background: #cc3f3f; }
+
+/* Gris tenue */
+.ghost {
+  background: #e8ebef;
+  color: #444;
+}
+.ghost:hover {
+  background: #d8dbe0;
+}
+
+/* Amarillo / Exportar */
+.export {
+  background: #ffcb3c;
+  color: black;
+}
+.export:hover {
+  background: #e6b637;
+}
+
+/* Botones pequeños */
+.small {
+  font-size: 13px;
+  padding: 7px 14px;
+}
+
+/* ---------- CONTROLES ---------- */
+.controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ---------- TABLA ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+thead {
+  background: #2b3a53;
+  color: white;
+}
+
+thead th {
+  padding: 10px;
+  font-weight: 500;
+  font-size: 14px;
+  text-align: center;
+}
+
+tbody td {
+  padding: 10px;
+  font-size: 14px;
+  border-bottom: 1px solid #e5e9f2;
+}
+
+tbody tr:hover {
+  background: #f7f9fc;
+}
+
+/* Centrado */
+.center {
+  text-align: center;
+}
+
+/* Celdas del promedio */
+.small {
+  font-size: 13px;
+  color: #4e5d78;
+}
+
+/* ---------- INPUTS EN LA TABLA ---------- */
+table input[type="number"] {
+  width: 70px;
+  padding: 6px;
+  text-align: center;
+  border: 1px solid #d4d9e2;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: 0.15s;
+}
+
+table input[type="number"]:focus {
+  border-color: #4c71ff;
+  outline: none;
+  background: #f0f3ff;
+}
+
+/* ---------- INPUT GENERAL ---------- */
+input {
+  border-radius: 6px;
+  border: 1px solid #c9d1dc;
+  padding: 8px;
+}
+
+/* ---------- CONTENEDOR DE LA TABLA ---------- */
+#tableContainer {
+  overflow-x: auto;
+}
+
+/* ---------- ACCIONES FINALES ---------- */
+.actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+/* ---------- DARK MODE AUTOMÁTICO ---------- */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #181a1e;
+    color: #e6e6e6;
+  }
+  .card {
+    background: #22252b;
+    border: 1px solid #2e3239;
+  }
+  table {
+    background: #1f2227;
+  }
+  thead {
+    background: #0f1114;
+  }
+  tbody tr:hover {
+    background: #2b2f36;
+  }
+  table input {
+    background: #2b2f36;
+    border: 1px solid #3a3f47;
+    color: white;
+  }
+  input {
+    background: #2b2f36;
+    border: 1px solid #3a3f47;
+    color: white;
+  }
+  .note {
+    background: #263150;
+    border-left-color: #4c71ff;
+  }
+  .ghost {
+    background: #3a3f47;
+    color: white;
+  }
+}
+

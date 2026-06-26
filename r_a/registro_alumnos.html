@@ -1,0 +1,187 @@
+<!-- registro_alumnos.html -->
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Registro de Alumnos</title>
+  <link rel="stylesheet" href="http://localhost/pag77/r_a/registro_alumnos.css?v=2">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <h1>Ingreso de Alumnos</h1>
+      <!-- ruta local del archivo subido (usa esto si trabajas en este entorno) -->
+      <img class="screenshot" src="http://localhost/pag77/imagenes/une.jpg" alt="screenshot ejemplo">
+    </header>
+
+    <form id="frmAlumno" action="guardar.php" method="post" class="form-grid" autocomplete="off">
+      <div class="col">
+        <label>Nombre <input type="text" name="nombre" required maxlength="120" pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s\-]+" title="Letras y espacios"></label>
+
+        <label>Apellidos <input type="text" name="apellidos" required maxlength="160" pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s\-]+" title="Letras y espacios"></label>
+
+        <label>Sexo
+          <select name="sexo" required>
+            <option value="">-- Seleccione --</option>
+            <option>Masculino</option>
+            <option>Femenino</option>
+            <option>Otro</option>
+          </select>
+        </label>
+
+        <label>DNI <input type="text" name="dni" required maxlength="8" minlength="8" pattern="\d{8}" title="8 dígitos numéricos"></label>
+
+        <label>Teléfono <input type="text" name="telefono" required maxlength="9" minlength="9" pattern="\d{9}" title="9 dígitos numéricos"></label>
+
+        <label>Fecha de Nacimiento <input type="date" name="fecha_nacimiento" required></label>
+
+        <label>Dirección <input type="text" name="direccion" required maxlength="250"></label>
+      </div>
+
+      <div class="col">
+        <label>Grado
+          <select name="grado" id="grado" required>
+            <option value="">-- Seleccione --</option>
+            <option>Inicial</option>
+            <option>Primaria</option>
+            <option>Secundaria</option>
+            <option>Superior</option>
+          </select>
+        </label>
+
+        <label>Nivel grado
+          <select name="nivel_anios" id="nivel_anios" required>
+            <option value="">-- Seleccione grado primero --</option>
+          </select>
+        </label>
+
+        <label>Procedencia
+          <select name="procedencia" id="procedencia" required>
+            <option value="">-- Seleccione --</option>
+            <option>Arequipa</option>
+            <option>Amazonas</option>
+            <option>Áncash</option>
+            <option>Apurímac</option>
+            <option>Ayacucho</option>
+            <option>Cajamarca</option>
+            <option>Callao</option>
+            <option>Cusco</option>
+            <option>Huancavelica</option>
+            <option>Huánuco</option>
+            <option>Ica</option>
+            <option>Junín</option>
+            <option>La Libertad</option>
+            <option>Lambayeque</option>
+            <option>Lima</option>
+            <option>Loreto</option>
+            <option>Madre de Dios</option>
+            <option>Moquegua</option>
+            <option>Pasco</option>
+            <option>Piura</option>
+            <option>Puno</option>
+            <option>San Martín</option>
+            <option>Tacna</option>
+            <option>Tumbes</option>
+          </select>
+        </label>
+
+        <label>Distrito
+          <select name="distrito" id="distrito" required>
+            <option value="">-- Seleccione --</option>
+          </select>
+        </label>
+
+        <label>E-mail <input type="email" name="email" required maxlength="150"></label>
+
+        <label>Sección
+          <select name="seccion" required>
+            <option value="">--</option>
+            <option>A</option>
+            <option>B</option>
+            <option>C</option>
+            <option>D</option>
+          </select>
+        </label>
+
+        <label>Código Alumno <input type="text" name="codigo_alumno" required maxlength="60"></label>
+      </div>
+
+      <div class="full">
+        <div class="actions">
+          <button type="submit" class="btn primary">Guardar</button>
+          <a class="btn ghost" href="listar.php">Ver registros</a>
+          <button type="reset" class="btn">Limpiar</button>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    // Lógica cliente para llenar 'nivel_anios' según grado y para distritos según procedencia
+    const nivelMap = {
+      'Inicial': ['1','2','3'],
+      'Primaria': ['1','2','3','4','5','6'],
+      'Secundaria': ['1','2','3','4','5'],
+      'Superior': ['1','2','3','4','5']
+    };
+
+    const distritosPorDepartamento = {
+      'Lima': ["Ancón","Ate","Barranco","Breña","Carabayllo","Chaclacayo","Chorrillos","Comas","El Agustino","Independencia","Jesús María","La Molina","La Victoria","Lince","Los Olivos","Lurigancho","Lurín","Magdalena del Mar","Miraflores","Pachacámac","Pucusana","Puente Piedra","San Bartolo","San Borja","San Isidro","San Juan de Lurigancho","San Juan de Miraflores","San Luis","San Martín de Porres","San Miguel","Santa Anita","Santa María del Mar","Santa Rosa","Santiago de Surco","Surquillo","Villa El Salvador","Villa María del Triunfo"],
+      'Arequipa': ["Arequipa","Cayma","Yanahuara","Miraflores"],
+      'Cusco': ["Cusco","Wanchaq","San Sebastián"],
+      'Áncash': ["Huaraz", "Independencia", "Recuay", "Caraz", "Casma", "Chimbote", "Huarmey"],
+      'Cajamarca': ["Cajamarca", "Baños del Inca", "Cajabamba", "Celendín", "Chota", "Jaén", "San Ignacio"],
+      'La Libertad': ["Trujillo", "Florencia de Mora", "Huanchaco", "La Esperanza", "Laredo", "Moche", "Salaverry", "Víctor Larco Herrera"],
+      'Piura': ["Piura", "Castilla", "Catacaos", "Sullana", "Talara", "Paita", "Sechura"],
+      'Puno': ["Puno", "Acora", "Amantaní", "Juliaca", "Azángaro", "Ilave", "Yunguyo"],
+      'Junín': ["Huancayo", "El Tambo", "Chilca", "Jauja", "Tarma", "La Oroya", "Chanchamayo", "Satipo"],
+      'Ica': ["Ica", "La Tinguiña", "Los Aquijes", "Parcona", "Pisco", "Chincha Alta", "Nasca", "Palpa"],
+      'Amazonas': ["Chachapoyas", "Bagua", "Mollubamba", "Jazán", "Condorcanqui"],
+      'Apurímac': ["Abancay", "Andahuaylas", "Chincheros", "Tamburco"],
+      'Ayacucho': ["Ayacucho", "Huamanga", "Huanta", "San Miguel"],
+      'Callao': ["Callao", "La Perla", "Bellavista", "Ventanilla", "La Punta"],
+      'Huancavelica': ["Huancavelica", "Acobamba", "Lircay", "Pampas"],
+      'Huánuco': ["Huánuco", "Amarilis", "Leoncio Prado", "Tingo María"],
+      'Lambayeque': ["Chiclayo", "Lambayeque", "Ferreñafe", "José Leonardo Ortiz"],
+      'Loreto': ["Iquitos", "Maynas", "Punchana", "Belén", "Nauta"],
+      'Madre de Dios': ["Tambopata", "Laberinto", "Inambari", "Iñapari"],
+      'Moquegua': ["Moquegua", "Ilo", "Torata", "Samegua"],
+      'Pasco': ["Cerro de Pasco", "Yanacancha", "Oxapampa", "Chaupimarca"],
+      'San Martín': ["Moyobamba", "Tarapoto", "Lamas", "Rioja", "San Martín"],
+      'Tacna': ["Tacna", "Alto de la Alianza", "Gregorio Albarracín Lanchipa", "Ciudad Nueva"],
+      'Tumbes': ["Tumbes", "Zorritos", "Zarumilla", "Corrales"],
+      'Ucayali': ["Callería", "Yarinacocha", "Manantay", "Pucallpa"],
+          };
+
+    document.getElementById('grado').addEventListener('change', function(){
+      const nivel = document.getElementById('nivel_anios');
+      nivel.innerHTML = '<option value=\"\">-- Seleccione --</option>';
+      const items = nivelMap[this.value] || [];
+      items.forEach(i => {
+        const opt = document.createElement('option');
+        opt.value = i; opt.textContent = i;
+        nivel.appendChild(opt);
+      });
+    });
+
+    document.getElementById('procedencia').addEventListener('change', function(){
+      const dist = document.getElementById('distrito');
+      dist.innerHTML = '<option value=\"\">-- Seleccione --</option>';
+      const lista = distritosPorDepartamento[this.value] || [];
+      lista.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d; opt.textContent = d;
+        dist.appendChild(opt);
+      });
+    });
+
+    // Validación simple de fecha mínima (ej: al menos 5 años)
+    const fechaInput = document.querySelector('input[name=\"fecha_nacimiento\"]');
+    const hoy = new Date();
+    const minDate = new Date(hoy.getFullYear()-100, hoy.getMonth(), hoy.getDate());
+    fechaInput.max = new Date(hoy.getFullYear()-5, hoy.getMonth(), hoy.getDate()).toISOString().split('T')[0];
+    fechaInput.min = minDate.toISOString().split('T')[0];
+  </script>
+</body>
+</html>

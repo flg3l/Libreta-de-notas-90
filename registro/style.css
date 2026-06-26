@@ -1,0 +1,193 @@
+/* ======= RESET GENERAL ======= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+
+}
+
+/* ======= FONDO ======= */
+body {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  background-size: 200% 200%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* centra el formulario verticalmente */
+  align-items: center; /* centra horizontalmente */
+  animation: fondoMovimiento 8s ease-in-out infinite alternate;
+}
+
+@keyframes fondoMovimiento {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* ======= CONTENEDOR DEL FORMULARIO ======= */
+form {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  padding: 45px 50px;
+  border-radius: 22px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+  width: 370px;
+  color: #fff;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeAppear 1.2s ease forwards;
+  justify-content: center; /* centra el formulario verticalmente */
+  align-items: center; /* centra horizontalmente */
+}
+
+@keyframes fadeAppear {
+  0% { opacity: 0; transform: translateY(40px); }
+  50% { opacity: 0.7; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ======= TÍTULOS ======= */
+form h2 {
+  font-size: 2.1rem;
+  margin-bottom: 12px;
+  color: #fff;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+form p {
+  font-size: 1rem;
+  margin-bottom: 25px;
+  opacity: 0.9;
+}
+
+/* ======= INPUTS ======= */
+.input-wrapper {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 12px 45px 12px 15px;
+  border: none;
+  outline: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 0 0 0 #667eea;
+}
+
+.input-wrapper input:focus {
+  box-shadow: inset 0 0 0 3px #667eea;
+  transform: scale(1.02);
+}
+
+/* ======= ICONOS ======= */
+.input-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  opacity: 0.7;
+  transition: 0.3s ease;
+}
+
+.input-wrapper input:focus + .input-icon {
+  opacity: 1;
+  transform: translateY(-50%) scale(1.1);
+  filter: drop-shadow(0 0 6px #667eea);
+}
+
+/* ======= BOTÓN ======= */
+.btn {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.btn:hover {
+  background: linear-gradient(90deg, #764ba2, #667eea);
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+/* ======= ENLACE ======= */
+form a {
+  color: #fff;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+form a:hover {
+  text-decoration: underline;
+  color: #ffe57f;
+}
+
+/* ======= MENSAJES <h3> ======= */
+h3 {
+  font-size: 1.05rem;
+  margin-top: 30px;          /* centrado visual con el formulario */
+  margin-bottom: -10px;
+  padding: 10px 25px;
+  border-radius: 12px;
+  text-align: center;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  animation: fadeInScale 0.6s ease-out;
+  position: relative;
+  z-index: 10;
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: translateY(-10px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ÉXITO */
+h3.success {
+  background: linear-gradient(90deg, #00c853, #64dd17);
+  color: white;
+  box-shadow: 0 0 15px rgba(100, 255, 100, 0.5);
+}
+
+/* ERROR */
+h3.error {
+  background: linear-gradient(90deg, #ff1744, #ff5252);
+  color: white;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  box-shadow: 0 0 18px rgba(255, 82, 82, 0.6);
+  animation: shake 0.35s ease-in-out 1, fadeInScale 0.6s ease-out;
+}
+
+/* Vibración sutil */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-4px); }
+}
+
+/* Desvanecer después de 3 segundos */
+h3.fade-out {
+  animation: fadeOut 1s ease forwards;
+  animation-delay: 3s;
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; transform: translateY(-10px); }
+}

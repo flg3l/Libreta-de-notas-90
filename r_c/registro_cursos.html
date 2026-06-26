@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Registro de Cursos</title>
+  <link rel="stylesheet" href="http://localhost/pag77/r_c/registro_cursos.css?=v3">
+
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <h1>Registro de Cursos</h1>
+      <img class="logo" src="http://localhost/pag77/imagenes/une.jpg" alt="logo">
+    </header>
+
+    <form id="frmCurso" class="form" action="guardar_curso.php" method="post" autocomplete="off">
+      <label class="row">
+        <span>Nombre Alumno</span>
+        <input type="text" id="nombreAlumno" name="nombre_alumno" readonly placeholder="Se mostrará al ingresar código">
+      </label>
+
+      <label class="row">
+        <span>Código</span>
+        <input type="text" id="codigoAlumno" name="codigo_alumno" required maxlength="60" autocomplete="off">
+      </label>
+
+      <label class="row">
+        <span>Curso</span>
+        <select id="curso" name="curso" required>
+          <option value="">-- Seleccione --</option>
+          <option>Matemática</option>
+          <option>Comunicación</option>
+          <option>Ciencia y Tecnología</option>
+          <option>Inglés</option>
+          <option>Arte</option>
+          <option>Educación Física</option>
+          <option>Historia</option>
+          <option>Geografía</option>
+          <option>Economía</option>
+          <option>Filosofía</option>
+          <option>Computación</option>
+          <option>Educación Cívica</option>
+        </select>
+      </label>
+
+      <label class="row">
+        <span>Docente</span>
+        <select id="docente" name="docente" required>
+          <option value="">-- Seleccione --</option>
+          <option>Luis Ramos</option>
+          <option>María Torres</option>
+          <option>Jorge Pérez</option>
+          <option>Ana Salazar</option>
+          <option>Pedro Gómez</option>
+        </select>
+      </label>
+
+      <div class="actions">
+        <button type="submit" class="btn primary">Guardar</button>
+        <button type="button" class="btn" id="btnLimpiar">Limpiar</button>
+        <a class="btn ghost" href="listar_cursos.php">Ver registros</a>
+      </div>
+    </form>
+  </main>
+
+<script>
+// Al ingresar código, buscar alumno
+const codigoInput = document.getElementById('codigoAlumno');
+const nombreInput = document.getElementById('nombreAlumno');
+
+let timer = null;
+codigoInput.addEventListener('input', () => {
+  clearTimeout(timer);
+  const code = codigoInput.value.trim();
+  nombreInput.value = '';
+  if (code === '') return;
+  // espera 400ms para no spamear
+  timer = setTimeout(() => buscarAlumno(code), 400);
+});
+
+function buscarAlumno(code) {
+  fetch('buscar_alumno.php?codigo=' + encodeURIComponent(code))
+    .then(r => r.json())
+    .then(j => {
+      if (j.ok) {
+        nombreInput.value = j.nombre;
+      } else {
+        nombreInput.value = '';
+      }
+    })
+    .catch(err => {
+      console.error(err);
+      nombreInput.value = '';
+    });
+}
+
+// limpiar
+document.getElementById('btnLimpiar').addEventListener('click', () => {
+  document.getElementById('frmCurso').reset();
+  nombreInput.value = '';
+});
+</script>
+</body>
+</html>

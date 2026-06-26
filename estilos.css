@@ -1,0 +1,199 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* =====================
+   VARIABLES DE DISEÑO
+   ===================== */
+:root {
+  --primary: #1e3a8a;
+  --secondary: #2563eb;
+  --gray: #f1f5f9;
+  --text: #0f172a;
+  --border: #e5e7eb;
+  --danger: #b91c1c;
+  --success: #16a34a;
+  --shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* =====================
+   RESET
+   ===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+/* =====================
+   BODY
+   ===================== */
+body {
+  background: var(--gray);
+  color: var(--text);
+}
+
+/* =====================
+   CONTENEDOR PRINCIPAL
+   ===================== */
+.container {
+  max-width: 1150px;
+  margin: 30px auto;
+  padding: 24px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+/* =====================
+   BUSCADOR
+   ===================== */
+.container > div:first-child {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 2px rgba(37,99,235,.15);
+}
+
+/* =====================
+   BOTONES GENERALES
+   ===================== */
+button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  background: var(--secondary);
+  color: #fff;
+  transition: all .25s ease;
+}
+
+button:hover {
+  background: var(--primary);
+  transform: translateY(-1px);
+}
+
+/* =====================
+   PANEL CENTRAL
+   ===================== */
+.panel {
+  margin-top: 16px;
+  padding: 18px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--border);
+  min-height: 130px;
+}
+
+/* =====================
+   TABLAS
+   ===================== */
+.panel table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.panel th,
+.panel td {
+  padding: 10px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.panel th {
+  background: var(--gray);
+  font-weight: 600;
+}
+
+/* =====================
+   MENSAJES
+   ===================== */
+.mensaje {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #fee2e2;
+  color: var(--danger);
+  font-weight: 500;
+}
+
+/* =====================
+   GRID DE BOTONES
+   ===================== */
+.btn-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+/* =====================
+   BOTONES DEL MENÚ
+   ===================== */
+.menu-btn {
+  background: var(--primary);
+  padding: 18px;
+  border-radius: 14px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+
+.menu-btn:hover {
+  background: var(--secondary);
+}
+
+/* =====================
+   BOTÓN PELIGRO
+   ===================== */
+.menu-btn.danger {
+  background: var(--danger);
+}
+
+.menu-btn.danger:hover {
+  background: #991b1b;
+}
+
+/* =====================
+   USUARIO LOGUEADO
+   ===================== */
+h1, h3 {
+  margin-top: 20px;
+  text-align: right;
+  font-size: 13px;
+  color: #475569;
+}
+
+/* =====================
+   RESPONSIVE
+   ===================== */
+@media (max-width: 600px) {
+  .container {
+    margin: 10px;
+    padding: 18px;
+  }
+
+  .container > div:first-child {
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
+}

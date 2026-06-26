@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Modo Administrador</title>
+<link rel="stylesheet" href="http://localhost/pag77/estiloo.css?=v2">
+</head>
+<body>
+
+<h2>Acceso Administrador</h2>
+
+<form onsubmit="return validar()">
+    <input type="text" id="user" placeholder="Usuario"><br><br>
+    <input type="password" id="pass" placeholder="Contraseña"><br><br>
+    <button type="submit">Ingresar</button>
+</form>
+
+<script>
+function validar(){
+    const u = document.getElementById("user").value;
+    const p = document.getElementById("pass").value;
+
+    if(u === "admin" && p === "1234"){
+        window.location.href = "http://localhost/pag77/inicio.php";
+    } else {
+        alert("Acceso denegado");
+    }
+    return false;
+}
+</script>
+
+</body>
+</html>
